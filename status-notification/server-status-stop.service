@@ -4,6 +4,7 @@ After=network-online.target tailscaled.service
 Wants=network-online.target
 DefaultDependencies=no
 Before=shutdown.target reboot.target halt.target
+Conflicts=shutdown.target reboot.target halt.target
 
 [Service]
 Type=oneshot
