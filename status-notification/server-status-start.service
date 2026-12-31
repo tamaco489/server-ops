@@ -1,0 +1,11 @@
+[Unit]
+Description=Post server starting status to Slack
+After=network-online.target tailscaled.service ssh.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/tmc/server-ops/status-notification/start.sh
+
+[Install]
+WantedBy=multi-user.target

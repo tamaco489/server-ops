@@ -1,0 +1,15 @@
+[Unit]
+Description=Post server shutting down status to Slack
+After=network-online.target tailscaled.service
+Wants=network-online.target
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/home/tmc/server-ops/status-notification/stop.sh
+
+[Install]
+WantedBy=multi-user.target
